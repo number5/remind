@@ -6783,7 +6783,7 @@ be followed by up to four characters that must all be "a" or "d".  The
 first character specifies the sort order by trigger date (ascending or
 descending), the second specifies the sort order by trigger time and
 the third specifies the sort order by priority.  If the fourth
-character is "d", the untimed reminders are sorted before timed
+character is "d", then untimed reminders are sorted before timed
 reminders.  The default is to sort all fields in ascending order and
 to sort untimed reminders after timed reminders.
 .PP
