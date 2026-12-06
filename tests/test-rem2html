@@ -91,8 +91,22 @@ REM Sun SPECIAL WEEK [weekno()]
 REM Sun SPECIAL COLOR 255 0 0 RED
 EOF
 
+# Test HTMLCLASS accumulation
+
+$REMIND -ppp - 1 Dec 2026 <<'EOF' | $REM2HTML > $OUTDIR/no-accumulate.html
+REM Saturday Sunday SPECIAL HTMLCLASS weekend
+REM 12 SPECIAL HTMLCLASS twelfth
+REM MSG Test
+EOF
+
+$REMIND -ppp - 1 Dec 2026 <<'EOF' | $REM2HTML --accumulate-classes > $OUTDIR/accumulate.html
+REM Saturday Sunday SPECIAL HTMLCLASS weekend
+REM 12 SPECIAL HTMLCLASS twelfth
+REM MSG Test
+EOF
+
 PASSED=1
-for i in monthly weekly yaag ; do
+for i in monthly weekly yaag accumulate no-accumulate ; do
     cmp -s $OUTDIR/$i.html $GOLDEN/$i.html > /dev/null 2>&1
     if test $? != 0 ; then
         echo "output/$i.html does not match golden/$i.html; please investigate!!!"

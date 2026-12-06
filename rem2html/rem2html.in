@@ -80,6 +80,13 @@ yielding a standalone HTML file.  The C<--pngs> option makes it use
 external images named firstquarter.png, fullmoon.png, lastquarter.png
 and newmoon.png, which are expected to live in C<--imgbase>.
 
+=item --accumulate-classes
+
+Normally, rem2html applies only the last-seen HTMLCLASS special for a
+particular date.  If you supply the --accumulate-classes option, then
+all of the HTMLCLASS specials for a particular date are accumulated
+into a space-separated list.
+
 =item --stylesheet I<url.css>
 
 Use I<url.css> as the stylesheet.  If this option is used,
@@ -235,6 +242,7 @@ sub parse_options
                     "pngs",
                     "yaag",
 		    "version",
+                    "accumulate-classes",
 		    "stylesheet=s",
 		    "nostyle",
 		    "backurl=s",
@@ -247,6 +255,7 @@ sub parse_options
 	usage(1);
     }
     $Options{title} ||= 'HTML Calendar';
+    $Options{'accumulate-classes'} ||= 0;
 
     my $stylesheet = $Options{stylesheet};
     if ($stylesheet) {
@@ -461,7 +470,11 @@ sub parse_input
             $body =~ s/\n/<br \/>/g;
             push(@{$days->[$d]}, "<p$class$title>" . $url_pre . $body . $url_post . '</p>');
 	} elsif ($special eq 'HTMLCLASS') {
-	    $classes->[$d] = $body;
+            if ($Options{'accumulate-classes'}) {
+                push(@{$classes->[$d]}, $body);
+            } else {
+                $classes->[$d] = $body;
+            }
 	} elsif ($special eq 'WEEK') {
 		$body =~ s/^\s+//;
 		$body =~ s/\s+$//;
@@ -712,7 +725,11 @@ sub emit_one_ppp_calendar
 	if ($special eq 'HTML') {
 	    push(@{$days->[$col]}, $body);
 	} elsif ($special eq 'HTMLCLASS') {
-	    $classes->[$col] = $body;
+            if ($Options{'accumulate-classes'}) {
+                push(@{$classes->[$d]}, $body);
+            } else {
+                $classes->[$d] = $body;
+            }
 	} elsif ($special eq 'WEEK') {
 		$body =~ s/^\s+//;
 		$body =~ s/\s+$//;
@@ -1077,7 +1094,12 @@ sub draw_day_cell
                     $week = ' ' . escape_html($weeks->{$day}->{body});
             }
     }
-    my $class = $classes->[$day] || '';
+    my $class;
+    if ($Options{'accumulate-classes'}) {
+        $class = join(' ', @{$classes->[$day] // []});
+    } else {
+        $class = $classes->[$day] // '';
+    }
     if (!$Options{nostyle}) {
         $class .= ' ' if $class ne '';
         if ($Options{yaag}) {

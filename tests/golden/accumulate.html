@@ -1,0 +1,302 @@
+<html>
+<head>
+<meta charset="UTF-8">
+<title>HTML Calendar</title>
+<style>
+table.rem-cal {
+  font-family: helvetica, arial, sans-serif;
+  font-size: 12pt;
+}
+
+span.year_heading {
+  font-family: helvetica, arial, sans-serif;
+  font-size: 28pt;
+}
+
+table.rem-sc-table {
+  font-family: helvetica, arial, sans-serif;
+  font-size: 10pt;
+  width: 95%;
+  float: left;
+}
+
+caption.rem-cal-caption {
+  font-size: 14pt;
+  font-weight: bold;
+}
+
+th.rem-cal-hdr {
+  width: 14%;
+  border-style: solid;
+  border-width: 1px;
+  vertical-align: top;
+}
+td.rem-empty, td.rem-cell, td.rem-small-calendar {
+  width: 14%;
+  height: 7em;
+  border-style: solid;
+  border-width: 1px;
+  vertical-align: top;
+}
+
+table.rem-cal {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+div.rem-daynumber {
+  float: right;
+  text-align: right;
+  vertical-align: top;
+  font-size: 14pt;
+}
+
+p.rem-entry {
+    clear: both;
+}
+
+div.rem-moon {
+  float: left;
+  text-align: left;
+  vertical-align: top;
+}
+
+th.rem-sc-hdr {
+  text-align: right;
+}
+
+td.rem-sc-empty-cell, td.rem-sc-cell {
+  text-align: right;
+  width: 14%;
+}
+
+caption.rem-sc-caption {
+  font-size: 12pt;
+}
+
+table.rem-yaag {
+  font-family: helvetica, arial, sans-serif;
+  font-size: 8pt;
+  table-layout: fixed;
+  cellspacing: 0;
+  border-collapse: collapse;
+}
+
+td.rem-yaag-cell {
+  height: 7em;
+  border-style: solid;
+  border-color: #adadad;
+  border-width: 1px;
+  vertical-align: top;
+}
+
+th.rem-yaag-weekday-header {
+  font-weight: 100;
+  font-size: 9pt;
+  padding: 6px 0 0 6px;
+  text-align:left;
+  border-style: solid;
+  border-color: #adadad;
+  border-width: 1px;
+  vertical-align: top;
+}
+
+td.rem-yaag-cal-blank {
+  height: 7em;
+  border-style: solid;
+  border-width: 1px;
+  border-color: #adadad;
+  background-color: #d5d6d5;
+  vertical-align: top;
+}
+
+td.rem-yaag-end-of-week {
+  border-right-width: 3;
+}
+
+th.rem-yaag-end-of-week {
+  border-right-width: 3;
+}
+
+th.rem-yaag-cal-hdr {
+  text-align: right;
+  padding-top: 8px;
+  padding-right: 5px;
+  font-weight: 100;
+  font-size: 9pt;
+  border-style: solid;
+  border-color: #adadad;
+  border-width: 1px;
+  vertical-align: top;
+}
+
+div.rem-yaag-daynumber {
+  float: right;
+  text-align: right;
+  vertical-align: top;
+  font-size: 10pt;
+}
+
+tr.rem-yaag-cal-row:nth-child(3n+1) {
+  border-bottom: 3px solid #000;
+}
+
+.rem-yaag-weekday-row .rem-yaag-empty-header {
+  height: 20pt;
+  width: 70px !important;
+}
+
+td.rem-today {
+  border-style: solid;
+  border-width: 2px;
+  border-color: #EE3333;
+}
+
+</style>
+</head>
+<body>
+<table class="rem-cal"><caption class="rem-cal-caption">December 2026</caption>
+<tr class="rem-cal-hdr-row"><th class="rem-cal-hdr">Sunday</th><th class="rem-cal-hdr">Monday</th><th class="rem-cal-hdr">Tuesday</th><th class="rem-cal-hdr">Wednesday</th><th class="rem-cal-hdr">Thursday</th><th class="rem-cal-hdr">Friday</th><th class="rem-cal-hdr">Saturday</th></tr>
+<tr class="rem-cal-row rem-cal-row-5-rows">
+<td class="rem-small-calendar">
+<table class="rem-sc-table">
+<caption class="rem-sc-caption">November</caption>
+<tr class="rem-sc-hdr-row"><th class="rem-sc-hdr">S</th><th class="rem-sc-hdr">M</th><th class="rem-sc-hdr">T</th><th class="rem-sc-hdr">W</th><th class="rem-sc-hdr">T</th><th class="rem-sc-hdr">F</th><th class="rem-sc-hdr">S</th></tr>
+<tr>
+<td class="rem-sc-cell">1</td><td class="rem-sc-cell">2</td><td class="rem-sc-cell">3</td><td class="rem-sc-cell">4</td><td class="rem-sc-cell">5</td><td class="rem-sc-cell">6</td><td class="rem-sc-cell">7</td></tr>
+<tr>
+<td class="rem-sc-cell">8</td><td class="rem-sc-cell">9</td><td class="rem-sc-cell">10</td><td class="rem-sc-cell">11</td><td class="rem-sc-cell">12</td><td class="rem-sc-cell">13</td><td class="rem-sc-cell">14</td></tr>
+<tr>
+<td class="rem-sc-cell">15</td><td class="rem-sc-cell">16</td><td class="rem-sc-cell">17</td><td class="rem-sc-cell">18</td><td class="rem-sc-cell">19</td><td class="rem-sc-cell">20</td><td class="rem-sc-cell">21</td></tr>
+<tr>
+<td class="rem-sc-cell">22</td><td class="rem-sc-cell">23</td><td class="rem-sc-cell">24</td><td class="rem-sc-cell">25</td><td class="rem-sc-cell">26</td><td class="rem-sc-cell">27</td><td class="rem-sc-cell">28</td></tr>
+<tr>
+<td class="rem-sc-cell">29</td><td class="rem-sc-cell">30</td><td class="rem-sc-empty-cell">&nbsp;</td><td class="rem-sc-empty-cell">&nbsp;</td><td class="rem-sc-empty-cell">&nbsp;</td><td class="rem-sc-empty-cell">&nbsp;</td><td class="rem-sc-empty-cell">&nbsp;</td></tr>
+</table>
+</td>
+<td class="rem-empty rem-empty-$number_of_rows-rows">&nbsp;</td>
+<td class="rem-cell rem-cell-5-rows">
+<div class="rem-daynumber">1</div>
+<p class="rem-entry">Test</p></td>
+<td class="rem-cell rem-cell-5-rows">
+<div class="rem-daynumber">2</div>
+<p class="rem-entry">Test</p></td>
+<td class="rem-cell rem-cell-5-rows">
+<div class="rem-daynumber">3</div>
+<p class="rem-entry">Test</p></td>
+<td class="rem-cell rem-cell-5-rows">
+<div class="rem-daynumber">4</div>
+<p class="rem-entry">Test</p></td>
+<td class="weekend rem-cell rem-cell-5-rows">
+<div class="rem-daynumber">5</div>
+<p class="rem-entry">Test</p></td>
+</tr>
+<tr class="rem-cal-row rem-cal-row-5-rows">
+<td class="weekend rem-cell rem-cell-5-rows">
+<div class="rem-daynumber">6</div>
+<p class="rem-entry">Test</p></td>
+<td class="rem-cell rem-cell-5-rows">
+<div class="rem-daynumber">7</div>
+<p class="rem-entry">Test</p></td>
+<td class="rem-cell rem-cell-5-rows">
+<div class="rem-daynumber">8</div>
+<p class="rem-entry">Test</p></td>
+<td class="rem-cell rem-cell-5-rows">
+<div class="rem-daynumber">9</div>
+<p class="rem-entry">Test</p></td>
+<td class="rem-cell rem-cell-5-rows">
+<div class="rem-daynumber">10</div>
+<p class="rem-entry">Test</p></td>
+<td class="rem-cell rem-cell-5-rows">
+<div class="rem-daynumber">11</div>
+<p class="rem-entry">Test</p></td>
+<td class="weekend twelfth rem-cell rem-cell-5-rows">
+<div class="rem-daynumber">12</div>
+<p class="rem-entry">Test</p></td>
+</tr>
+<tr class="rem-cal-row rem-cal-row-5-rows">
+<td class="weekend rem-cell rem-cell-5-rows">
+<div class="rem-daynumber">13</div>
+<p class="rem-entry">Test</p></td>
+<td class="rem-cell rem-cell-5-rows">
+<div class="rem-daynumber">14</div>
+<p class="rem-entry">Test</p></td>
+<td class="rem-cell rem-cell-5-rows">
+<div class="rem-daynumber">15</div>
+<p class="rem-entry">Test</p></td>
+<td class="rem-cell rem-cell-5-rows">
+<div class="rem-daynumber">16</div>
+<p class="rem-entry">Test</p></td>
+<td class="rem-cell rem-cell-5-rows">
+<div class="rem-daynumber">17</div>
+<p class="rem-entry">Test</p></td>
+<td class="rem-cell rem-cell-5-rows">
+<div class="rem-daynumber">18</div>
+<p class="rem-entry">Test</p></td>
+<td class="weekend rem-cell rem-cell-5-rows">
+<div class="rem-daynumber">19</div>
+<p class="rem-entry">Test</p></td>
+</tr>
+<tr class="rem-cal-row rem-cal-row-5-rows">
+<td class="weekend rem-cell rem-cell-5-rows">
+<div class="rem-daynumber">20</div>
+<p class="rem-entry">Test</p></td>
+<td class="rem-cell rem-cell-5-rows">
+<div class="rem-daynumber">21</div>
+<p class="rem-entry">Test</p></td>
+<td class="rem-cell rem-cell-5-rows">
+<div class="rem-daynumber">22</div>
+<p class="rem-entry">Test</p></td>
+<td class="rem-cell rem-cell-5-rows">
+<div class="rem-daynumber">23</div>
+<p class="rem-entry">Test</p></td>
+<td class="rem-cell rem-cell-5-rows">
+<div class="rem-daynumber">24</div>
+<p class="rem-entry">Test</p></td>
+<td class="rem-cell rem-cell-5-rows">
+<div class="rem-daynumber">25</div>
+<p class="rem-entry">Test</p></td>
+<td class="weekend rem-cell rem-cell-5-rows">
+<div class="rem-daynumber">26</div>
+<p class="rem-entry">Test</p></td>
+</tr>
+<tr class="rem-cal-row rem-cal-row-5-rows">
+<td class="weekend rem-cell rem-cell-5-rows">
+<div class="rem-daynumber">27</div>
+<p class="rem-entry">Test</p></td>
+<td class="rem-cell rem-cell-5-rows">
+<div class="rem-daynumber">28</div>
+<p class="rem-entry">Test</p></td>
+<td class="rem-cell rem-cell-5-rows">
+<div class="rem-daynumber">29</div>
+<p class="rem-entry">Test</p></td>
+<td class="rem-cell rem-cell-5-rows">
+<div class="rem-daynumber">30</div>
+<p class="rem-entry">Test</p></td>
+<td class="rem-cell rem-cell-5-rows">
+<div class="rem-daynumber">31</div>
+<p class="rem-entry">Test</p></td>
+<td class="rem-empty rem-empty-$number_of_rows-rows">&nbsp;</td>
+<td class="rem-small-calendar">
+<table class="rem-sc-table">
+<caption class="rem-sc-caption">January</caption>
+<tr class="rem-sc-hdr-row"><th class="rem-sc-hdr">S</th><th class="rem-sc-hdr">M</th><th class="rem-sc-hdr">T</th><th class="rem-sc-hdr">W</th><th class="rem-sc-hdr">T</th><th class="rem-sc-hdr">F</th><th class="rem-sc-hdr">S</th></tr>
+<tr>
+<td class="rem-sc-empty-cell">&nbsp;</td><td class="rem-sc-empty-cell">&nbsp;</td><td class="rem-sc-empty-cell">&nbsp;</td><td class="rem-sc-empty-cell">&nbsp;</td><td class="rem-sc-empty-cell">&nbsp;</td><td class="rem-sc-cell">1</td><td class="rem-sc-cell">2</td></tr>
+<tr>
+<td class="rem-sc-cell">3</td><td class="rem-sc-cell">4</td><td class="rem-sc-cell">5</td><td class="rem-sc-cell">6</td><td class="rem-sc-cell">7</td><td class="rem-sc-cell">8</td><td class="rem-sc-cell">9</td></tr>
+<tr>
+<td class="rem-sc-cell">10</td><td class="rem-sc-cell">11</td><td class="rem-sc-cell">12</td><td class="rem-sc-cell">13</td><td class="rem-sc-cell">14</td><td class="rem-sc-cell">15</td><td class="rem-sc-cell">16</td></tr>
+<tr>
+<td class="rem-sc-cell">17</td><td class="rem-sc-cell">18</td><td class="rem-sc-cell">19</td><td class="rem-sc-cell">20</td><td class="rem-sc-cell">21</td><td class="rem-sc-cell">22</td><td class="rem-sc-cell">23</td></tr>
+<tr>
+<td class="rem-sc-cell">24</td><td class="rem-sc-cell">25</td><td class="rem-sc-cell">26</td><td class="rem-sc-cell">27</td><td class="rem-sc-cell">28</td><td class="rem-sc-cell">29</td><td class="rem-sc-cell">30</td></tr>
+<tr>
+<td class="rem-sc-cell">31</td><td class="rem-sc-empty-cell">&nbsp;</td><td class="rem-sc-empty-cell">&nbsp;</td><td class="rem-sc-empty-cell">&nbsp;</td><td class="rem-sc-empty-cell">&nbsp;</td><td class="rem-sc-empty-cell">&nbsp;</td><td class="rem-sc-empty-cell">&nbsp;</td></tr>
+</table>
+</td>
+</tr>
+</table>
+</table>
+</body>
+</html>
