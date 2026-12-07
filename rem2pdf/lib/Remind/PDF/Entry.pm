@@ -115,11 +115,11 @@ sub render
                                     $self->{b} / 255);
                 $cr->move_to($x1 + $settings->{border_size}, $so_far);
                 if ($url) {
-                        $cr->tag_begin(Cairo::TAG_LINK, "uri='$url'");
+                        $cr->tag_begin(Cairo::TAG_LINK(), "uri='$url'");
                 }
                 Pango::Cairo::show_layout($cr, $layout);
                 if ($url) {
-                        $cr->tag_end(Cairo::TAG_LINK);
+                        $cr->tag_end(Cairo::TAG_LINK());
                 }
                 $cr->restore();
         }
@@ -161,11 +161,11 @@ sub render
         }
 
         if ($url) {
-                $cr->tag_begin(Cairo::TAG_LINK, "uri='$url'");
+                $cr->tag_begin(Cairo::TAG_LINK(), "uri='$url'");
         }
         Pango::Cairo::show_layout($cr, $layout);
         if ($url) {
-                $cr->tag_end(Cairo::TAG_LINK);
+                $cr->tag_end(Cairo::TAG_LINK());
         }
         $cr->restore();
 
@@ -235,11 +235,11 @@ sub render
         }
 
         if ($url) {
-                $cr->tag_begin(Cairo::TAG_LINK, "uri='$url'");
+                $cr->tag_begin(Cairo::TAG_LINK(), "uri='$url'");
         }
         $self->draw_moon($xc, $yc, $cr, $settings);
         if ($url) {
-                $cr->tag_end(Cairo::TAG_LINK);
+                $cr->tag_end(Cairo::TAG_LINK());
         }
         if ($layout) {
                 $cr->save();
@@ -247,11 +247,11 @@ sub render
                 $cr->move_to ($xc + ($self->{size}/2) + $settings->{border_size},
                               $yc + ($self->{size}/2) - $self->{fontsize} );
                 if ($url) {
-                        $cr->tag_begin(Cairo::TAG_LINK, "uri='$url'");
+                        $cr->tag_begin(Cairo::TAG_LINK(), "uri='$url'");
                 }
                 Pango::Cairo::show_layout($cr, $layout);
                 if ($url) {
-                        $cr->tag_end(Cairo::TAG_LINK);
+                        $cr->tag_end(Cairo::TAG_LINK());
                 }
                 $cr->restore();
         }
@@ -366,11 +366,11 @@ sub render
                         $cr->move_to($x1 + $settings->{border_size}, $so_far);
                 }
                 if ($url) {
-                        $cr->tag_begin(Cairo::TAG_LINK, "uri='$url'");
+                        $cr->tag_begin(Cairo::TAG_LINK(), "uri='$url'");
                 }
                 Pango::Cairo::show_layout($cr, $layout);
                 if ($url) {
-                        $cr->tag_end(Cairo::TAG_LINK);
+                        $cr->tag_end(Cairo::TAG_LINK());
                 }
                 $cr->restore();
         }

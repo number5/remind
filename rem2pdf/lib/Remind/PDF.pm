@@ -841,11 +841,11 @@ sub draw_title
         $self->set_cr_color($cr, $settings->{title_color});
         $cr->move_to($settings->{width}/2 - $w/2, $settings->{margin_top});
         if ($url ne '') {
-                $cr->tag_begin(Cairo::TAG_LINK, "uri='$url'");
+                $cr->tag_begin(Cairo::TAG_LINK(), "uri='$url'");
         }
         Pango::Cairo::show_layout($cr, $layout);
         if ($url ne '') {
-                $cr->tag_end(Cairo::TAG_LINK);
+                $cr->tag_end(Cairo::TAG_LINK());
         }
         $cr->restore();
         return $h + $settings->{margin_top} + $settings->{border_size};
