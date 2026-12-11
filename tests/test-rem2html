@@ -99,9 +99,9 @@ REM 12 SPECIAL HTMLCLASS twelfth
 REM MSG Test
 EOF
 
-$REMIND -ppp - 1 Dec 2026 <<'EOF' | $REM2HTML --accumulate-classes > $OUTDIR/accumulate.html
-REM Saturday Sunday SPECIAL HTMLCLASS weekend
-REM 12 SPECIAL HTMLCLASS twelfth
+$REMIND -ppp - 1 Dec 2026 <<'EOF' | $REM2HTML > $OUTDIR/accumulate.html
+REM Saturday Sunday SPECIAL HTMLCLASS +weekend
+REM 12 SPECIAL HTMLCLASS +twelfth
 REM MSG Test
 EOF
 

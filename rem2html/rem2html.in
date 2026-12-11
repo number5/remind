@@ -80,13 +80,6 @@ yielding a standalone HTML file.  The C<--pngs> option makes it use
 external images named firstquarter.png, fullmoon.png, lastquarter.png
 and newmoon.png, which are expected to live in C<--imgbase>.
 
-=item --accumulate-classes
-
-Normally, rem2html applies only the last-seen HTMLCLASS special for a
-particular date.  If you supply the --accumulate-classes option, then
-all of the HTMLCLASS specials for a particular date are accumulated
-into a space-separated list.
-
 =item --stylesheet I<url.css>
 
 Use I<url.css> as the stylesheet.  If this option is used,
@@ -141,7 +134,18 @@ B<Remind>'s FMT markup language.
 =item HTMLCLASS
 
 Add a CSS class to the box representing the trigger date.  See
-"HIGHLIGHTING TODAY" for an example
+"HIGHLIGHTING TODAY" for an example.  Normally, a reminder of
+the form:
+
+    REM ... SPECIAL HTMLCLASS the_class
+
+sets the class the I<the_class>, overriding any previous class that might
+have been set.  However, if you use the form:
+
+    REM ... SPECIAL HTMLCLASS +the_class
+
+then I<the_class> is I<added> to any existing classes set by previous
+HTMLCLASS special reminders.
 
 =item WEEK, MOON, SHADE, COLOR
 
@@ -242,7 +246,6 @@ sub parse_options
                     "pngs",
                     "yaag",
 		    "version",
-                    "accumulate-classes",
 		    "stylesheet=s",
 		    "nostyle",
 		    "backurl=s",
@@ -255,7 +258,6 @@ sub parse_options
 	usage(1);
     }
     $Options{title} ||= 'HTML Calendar';
-    $Options{'accumulate-classes'} ||= 0;
 
     my $stylesheet = $Options{stylesheet};
     if ($stylesheet) {
@@ -470,10 +472,11 @@ sub parse_input
             $body =~ s/\n/<br \/>/g;
             push(@{$days->[$d]}, "<p$class$title>" . $url_pre . $body . $url_post . '</p>');
 	} elsif ($special eq 'HTMLCLASS') {
-            if ($Options{'accumulate-classes'}) {
+            if ($body =~ /^\+/) {
+                $body =~ s/^\+//;
                 push(@{$classes->[$d]}, $body);
             } else {
-                $classes->[$d] = $body;
+                $classes->[$d] = [ $body ];
             }
 	} elsif ($special eq 'WEEK') {
 		$body =~ s/^\s+//;
@@ -725,10 +728,11 @@ sub emit_one_ppp_calendar
 	if ($special eq 'HTML') {
 	    push(@{$days->[$col]}, $body);
 	} elsif ($special eq 'HTMLCLASS') {
-            if ($Options{'accumulate-classes'}) {
+            if ($body =~ /^\+/) {
+                $body =~ s/^\+//;
                 push(@{$classes->[$d]}, $body);
             } else {
-                $classes->[$d] = $body;
+                $classes->[$d] = [ $body ];
             }
 	} elsif ($special eq 'WEEK') {
 		$body =~ s/^\s+//;
@@ -1095,11 +1099,7 @@ sub draw_day_cell
             }
     }
     my $class;
-    if ($Options{'accumulate-classes'}) {
-        $class = join(' ', @{$classes->[$day] // []});
-    } else {
-        $class = $classes->[$day] // '';
-    }
+    $class = join(' ', @{$classes->[$day] // []});
     if (!$Options{nostyle}) {
         $class .= ' ' if $class ne '';
         if ($Options{yaag}) {
