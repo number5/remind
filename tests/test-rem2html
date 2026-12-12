@@ -102,6 +102,8 @@ EOF
 $REMIND -ppp - 1 Dec 2026 <<'EOF' | $REM2HTML > $OUTDIR/accumulate.html
 REM Saturday Sunday SPECIAL HTMLCLASS +weekend
 REM 12 SPECIAL HTMLCLASS +twelfth
+REM 13 SPECIAL HTMLCLASS thirteenth
+REM 13 SPECIAL HTMLCLASS +sunday
 REM MSG Test
 EOF
 
