@@ -934,7 +934,8 @@ void Usage(void)
     fprintf(ErrFp, " --print-tokens           Print all possible Remind tokens\n");
     fprintf(ErrFp, " --no-fmt                 Do not format FMT-style reminders\n");
     fprintf(ErrFp, " --file=filename          Use option to set file\n");
-    fprintf(ErrFp, "\nRemind home page: %s\n", PACKAGE_URL);
+    fprintf(ErrFp, "\nRemind home page:   %s\n", PACKAGE_URL);
+    fprintf(ErrFp, "The Book of Remind: %s/book/\n", PACKAGE_URL);
     exit(EXIT_FAILURE);
 }
 #endif /* L_USAGE_OVERRIDE */
