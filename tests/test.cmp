@@ -42581,3 +42581,15 @@ Reminders for Monday, 26th August, 2024:
 -stdin-(11): Non-constant built-in function `today' makes expression non-constant
 a=12 b=2024-09-16
 
+2027/03/01 Event
+2027/03/29 Event
+2027/03/29 Event
+2027-05-03: Thirty
+
+2027/05/03 * * * * Thirty
+2027-06-15: Counting back 1
+
+2027-06-15: Counting back 2
+
+2027-07-16: Counting back 2
+

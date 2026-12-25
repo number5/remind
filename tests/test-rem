@@ -1195,6 +1195,45 @@ FSET b(x, y) x*10 + y + today()
 msg a=[a(2,1)] b=[b(2,1)]
 EOF
 
+# Bugs found by Maksim AbuAjamieh
+$REMIND -n - 2027-03-01 <<'EOF' >> $OUT 2>&1
+OMIT SAT SUN
+REM Last Sunday AFTER MSG Event
+EOF
+
+$REMIND -n - 2027-03-03 <<'EOF' >> $OUT 2>&1
+OMIT SAT SUN
+REM Last Sunday AFTER MSG Event
+EOF
+
+$REMIND -n - 2027-03-09 <<'EOF' >> $OUT 2>&1
+OMIT SAT SUN
+REM Last Sunday AFTER MSG Event
+EOF
+
+$REMIND - 2027-05-03 <<'EOF' >> $OUT 2>&1
+BANNER %
+OMIT SAT SUN
+REM 1 --30 AFTER MSG [$T]: Thirty
+EOF
+
+$REMIND -s - 2027-05-01 <<'EOF' >> $OUT 2>&1
+OMIT SAT SUN
+REM 1 --30 AFTER MSG Thirty
+EOF
+
+$REMIND - 2027-06-15 <<'EOF' >> $OUT 2>&1
+BANNER %
+REM 15 --30 UNTIL 2027-06-15 MSG [$T]: Counting back 1
+REM 15 --30 MSG [$T]: Counting back 2
+EOF
+
+$REMIND - 2027-07-16 <<'EOF' >> $OUT 2>&1
+BANNER %
+REM 15 --30 UNTIL 2027-06-15 MSG [$T]: Counting back 1
+REM 15 --30 MSG [$T]: Counting back 2
+EOF
+
 cmp -s $OUT $CMP
 if [ "$?" = "0" ]; then
    echo "remind:   Acceptance tests ${GRN}PASSED${NRM}"
