@@ -1234,6 +1234,11 @@ REM 15 --30 UNTIL 2027-06-15 MSG [$T]: Counting back 1
 REM 15 --30 MSG [$T]: Counting back 2
 EOF
 
+$REMIND -n - 2027-05-01 <<'EOF' >> $OUT 2>&1
+OMIT 2027-05-03
+REM 2026-09-07 *7 SKIP MSG Skip-with-repeat
+EOF
+
 cmp -s $OUT $CMP
 if [ "$?" = "0" ]; then
    echo "remind:   Acceptance tests ${GRN}PASSED${NRM}"

@@ -441,7 +441,7 @@ static int GetNextTriggerDate(Trigger *trig, int start, int *err, int *nextstart
 
     /* If the year is constrained and we've passed the end of the year,
        the it's expired */
-    if (trig->y != NO_YR) {
+    if (trig->y != NO_YR && trig->rep == NO_REP) {
         int eoy = DSE(trig->y, 11, 31);
         if (start > eoy) {
             /* Another way to signal expiry! */
