@@ -311,6 +311,7 @@ static int DSEYear(int dse)
 static int GetNextTriggerDate(Trigger *trig, int start, int *err, int *nextstart)
 {
     int simple, mod, omit;
+    int origstart = start;
     int calmode = (DoSimpleCalendar || DoCalendar) ? 1 : 0;
     if (HideCompletedTodos) calmode = 0;
 
@@ -322,7 +323,6 @@ static int GetNextTriggerDate(Trigger *trig, int start, int *err, int *nextstart
         trig->expired = 1;
         return -1;
     }
-
     /* Next: If it's an "AFTER"-type skip, back up
        until we're at the start of a block of holidays */
     if (trig->skip == AFTER_SKIP) {
@@ -352,7 +352,12 @@ static int GetNextTriggerDate(Trigger *trig, int start, int *err, int *nextstart
     if (*err || (simple == -1)) return -1;
 
     /* Suggested starting point for next attempt */
-    *nextstart = simple+1;
+    if (simple+1 > origstart) {
+        *nextstart = simple+1;
+    } else {
+        *nextstart = origstart+1;
+    }
+
 
     /* If there's a BACK, back up... */
     if (trig->back != NO_BACK) {
@@ -432,6 +437,16 @@ static int GetNextTriggerDate(Trigger *trig, int start, int *err, int *nextstart
     /* If we've passed the UNTIL, then it's expired */
     if (trig->until != NO_UNTIL && simple > trig->until) {
         return -1;
+    }
+
+    /* If the year is constrained and we've passed the end of the year,
+       the it's expired */
+    if (trig->y != NO_YR) {
+        int eoy = DSE(trig->y, 11, 31);
+        if (start > eoy) {
+            /* Another way to signal expiry! */
+            *nextstart = -1;
+        }
     }
 
     /* Return the date */
@@ -667,10 +682,11 @@ int ComputeTriggerNoAdjustDuration(int today, Trigger *trig, TimeTrig const *tim
             return result;
         }
 
-        /* If it's a simple trigger, no point in rescanning */
-        if (trig->back == NO_BACK &&
+        /* If it's expired, or is a simple trigger, no point in rescanning */
+        if ((nextstart == -1) ||
+            (trig->back == NO_BACK &&
             trig->skip == NO_SKIP &&
-            trig->rep == NO_REP) {
+             trig->rep == NO_REP)) {
             trig->expired = 1;
             if (DebugFlag & DB_PRTTRIG) {
                 FromDSE(result, &y, &m, &d);
