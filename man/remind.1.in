@@ -3266,6 +3266,11 @@ line, or implicitly enabled for some other reason.  In this case,
 If non-zero, then the \fB\-t\fR option was supplied on the command line,
 with no \fIn\fR argument.
 .TP
+.B $Inotify (read-only)
+If non-zero, then \fBRemind\fR is compiled with inotify support, and in
+daemon mode, it will monitor the reminder file or directory specified
+on the command-line for changes.
+.TP
 .B $IntMax (read-only)
 The largest representable \fBINT\fR.  On a machine with 32-bit signed integers
 using twos-complement representation, this will be 2147483647.

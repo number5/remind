@@ -28,6 +28,13 @@
 #include "err.h"
 #include "version.h"
 
+#undef USE_INOTIFY
+#if defined(HAVE_SYS_INOTIFY_H) && defined(HAVE_INOTIFY_INIT1)
+#define USE_INOTIFY 1
+#else
+#define USE_INOTIFY 0
+#endif
+
 #define UPPER(c) (Islower(c) ? Toupper(c) : c)
 
 #define VARIABLE GetErr(E_VAR)
@@ -1071,6 +1078,7 @@ static SysVar SysVarArr[] = {
     {"HushMode",       0,  INT_TYPE,     &Hush,                0,      0 },
     {"IgnoreOnce",     0,  INT_TYPE,     &IgnoreOnce,          0,      0 },
     {"InfDelta",       0,  INT_TYPE,     &InfiniteDelta,       0,      0 },
+    {"Inotify",        0,  CONST_INT_TYPE, NULL,               USE_INOTIFY, 0 },
     {"IntMax",         0,  CONST_INT_TYPE, NULL,               INT_MAX,0 },
     {"IntMin",         0,  CONST_INT_TYPE, NULL,               INT_MIN,0 },
     {"Is",             1,  TRANS_TYPE,   "is",                 0,      0 },
