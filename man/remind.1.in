@@ -363,22 +363,27 @@ specify which modes to enable:
 .RS
 .TP
 .B e
-Echo all input lines
+Echo all input lines.
 .TP
 .B x
-Trace all expression evaluation
+Trace all expression evaluation.
 .TP
 .B t
-Display all trigger date computation
+Display all trigger date computation.
+.TP
+.B a
+Display internal details when computing triggers.  \fIThis flag is
+useful only for \fR\fBRemind\fR\fI developers and is not meant
+to be used by end-users.\fR
 .TP
 .B v
-Dump the variable table after execution of the reminder script
+Dump the variable table after execution of the reminder script.
 .TP
 .B l
-Echo lines when displaying error messages
+Echo lines when displaying error messages.
 .TP
 .B f
-Trace the reading of reminder files
+Trace the reading of reminder files.
 .TP
 .B p
 Issue warnings if a POP-OMIT-CONTEXT, POP-VARS or POP-FUNCS matches
@@ -414,7 +419,7 @@ Wednesday.
 .TP
 .B n
 Print debugging information about why \fBRemind\fR considers an expression
-to be "non-constant"
+to be "non-constant".
 .TP
 .B q
 Output a TRANSLATE command each time the \fB_()\fR built-in function
