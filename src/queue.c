@@ -383,9 +383,7 @@ void HandleQueuedReminders(void)
     }
 
 #ifdef USE_INOTIFY
-    if (IsServerMode()) {
-        watch_fd = setup_inotify_watch();
-    }
+    watch_fd = setup_inotify_watch();
 #endif
     /* Sit in a loop, issuing reminders when necessary */
     while(1) {
@@ -714,6 +712,7 @@ static void CheckInitialFile(void)
             if (n < 0 && errno == EINTR) continue;
             if (n > 0) {
                 close(watch_fd);
+                watch_fd = -1;
                 reread();
             }
             break;
