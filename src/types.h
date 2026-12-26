@@ -277,6 +277,7 @@ typedef struct markup {
 #define DB_SWITCH_ZONE  0x0800
 #define DB_PUSHPOP      0x1000
 #define DB_FORMAT       0x2000
+#define DB_TRIGDETAILS  0x4000
 
 /* Enumeration of the tokens */
 enum TokTypes

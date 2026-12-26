@@ -1462,6 +1462,12 @@ static int DoDebug(ParsePtr p)
             val = 0;
             break;
 
+        case 'a':
+        case 'A':
+            if (val) DebugFlag |=  DB_TRIGDETAILS;
+            else     DebugFlag &= ~DB_TRIGDETAILS;
+            break;
+
         case 'p':
         case 'P':
             if (val) DebugFlag |=  DB_PUSHPOP;

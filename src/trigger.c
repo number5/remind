@@ -33,6 +33,7 @@ static int NextSimpleTrig(int startdate, Trigger const *trig, int *err);
 static int GetNextTriggerDate(Trigger *trig, int start, int *err, int *nextstart);
 static int TrigInfoIsValid(char const *info);
 static int TrigInfoHeadersAreTheSame(char const *i1, char const *i2);
+static void debug_dse(int dse);
 
 /***************************************************************/
 /*                                                             */
@@ -347,7 +348,19 @@ static int GetNextTriggerDate(Trigger *trig, int start, int *err, int *nextstart
 
     /* Find the next simple trigger */
     simple = NextSimpleTrig(start, trig, err);
-
+    if (DebugFlag & DB_TRIGDETAILS) {
+        if (*err) {
+            fprintf(ErrFp, "%s(%d): NextSimpleTrig: start=", GetCurrentFilename(), LineNo);
+            debug_dse(start);
+            fprintf(ErrFp, ": %s\n", GetErr(*err));
+        } else {
+            fprintf(ErrFp, "%s(%d): NextSimpleTrig: start=", GetCurrentFilename(), LineNo);
+            debug_dse(start);
+            fprintf(ErrFp, "; simple=");
+            debug_dse(simple);
+            fprintf(ErrFp, "\n");
+        }
+    }
     /* Problems? */
     if (*err || (simple == -1)) return -1;
 
@@ -604,6 +617,20 @@ int ComputeTriggerNoAdjustDuration(int today, Trigger *trig, TimeTrig const *tim
 
     while (nattempts++ < TRIG_ATTEMPTS) {
         result = GetNextTriggerDate(trig, start, err, &nextstart);
+        if (DebugFlag & DB_TRIGDETAILS) {
+            if (*err) {
+                fprintf(ErrFp, "%s(%d): ComputeTriggerNoAdjustDuration: start=", GetCurrentFilename(), LineNo);
+                debug_dse(start);
+                fprintf(ErrFp, ": %s\n", GetErr(*err));
+            } else {
+                fprintf(ErrFp, "%s(%d): ComputeTriggerNoAdjustDuration: start=", GetCurrentFilename(), LineNo);
+                debug_dse(start);
+                fprintf(ErrFp, "; result=");
+                debug_dse(result);
+                fprintf(ErrFp, "\n");
+            }
+        }
+        
         /* If there's an error, die immediately */
         if (*err) return -1;
         if (result == -1) {
@@ -876,4 +903,18 @@ FindTrigInfo(Trigger *t, char const *header)
         ti = ti->next;
     }
     return NULL;
+}
+
+
+void
+debug_dse(int dse)
+{
+    int y, m, d;
+    if (dse < 0) {
+        fprintf(ErrFp, "%d", dse);
+        return;
+    }
+
+    FromDSE(dse, &y, &m, &d);
+    fprintf(ErrFp, "%04d-%02d-%02d", y, m+1, d);
 }

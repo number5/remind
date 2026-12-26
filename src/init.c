@@ -680,6 +680,7 @@ void InitRemind(int argc, char const *argv[])
             case 'D':
                 while (*arg) {
                     switch(*arg++) {
+                    case 'a': case 'A': DebugFlag |= DB_TRIGDETAILS; break;
                     case 'p': case 'P': DebugFlag |= DB_PUSHPOP;     break;
                     case 's': case 'S': DebugFlag |= DB_PARSE_EXPR;  break;
                     case 'h': case 'H': DebugFlag |= DB_HASHSTATS;   break;
