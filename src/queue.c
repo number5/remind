@@ -719,6 +719,7 @@ static void CheckInitialFile(void)
             n = read(watch_fd, buf, sizeof(buf));
             if (n < 0 && errno == EINTR) continue;
             if (n > 0) {
+                consume_inotify_events(watch_fd);
                 close(watch_fd);
                 watch_fd = -1;
                 reread();
@@ -936,6 +937,7 @@ static void DaemonWait(struct timeval *sleep_tv)
     if (watch_fd >= 0) {
         if (FD_ISSET(watch_fd, &readSet)) {
             consume_inotify_events(watch_fd);
+            close(watch_fd);
             watch_fd = -1;
             if (IsServerMode()) {
                 if (DaemonJSON) {
