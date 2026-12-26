@@ -68,7 +68,7 @@ static void CheckInitialFile (void);
 static int CalculateNextDtime (QueuedRem *q);
 static QueuedRem *FindNextReminder (void);
 static int CalculateNextDtimeUsingSched (QueuedRem *q);
-static void ServerWait (struct timeval *sleep_tv);
+static void DaemonWait (struct timeval *sleep_tv);
 static void reread (void);
 static void PrintQueue(void);
 
@@ -282,12 +282,14 @@ SigHupHandler(int d)
 static void
 reread_because_of_sighup(void)
 {
-    if (DaemonJSON) {
-        printf("{\"response\":\"reread\",\"command\":\"SIGHUP\"}\n");
-    } else {
-        printf("NOTE SIGHUP\nNOTE reread\n");
+    if (IsServerMode()) {
+        if (DaemonJSON) {
+            printf("{\"response\":\"reread\",\"command\":\"SIGHUP\"}\n");
+        } else {
+            printf("NOTE SIGHUP\nNOTE reread\n");
+        }
+        fflush(stdout);
     }
-    fflush(stdout);
     reread();
 }
 
@@ -392,7 +394,7 @@ void HandleQueuedReminders(void)
         /* If no more reminders to issue, we're done unless we're a daemon. */
         if (!q && !Daemon) break;
 
-        if (Daemon && !q) {
+        if (!q) {
             if (IsServerMode()) {
                 /* Sleep until midnight */
                 TimeToSleep = SECONDS_PER_DAY - SystemTime(1);
@@ -409,28 +411,34 @@ void HandleQueuedReminders(void)
             }
         }
 
-        while (TimeToSleep > 0L) {
+        while (TimeToSleep > 0) {
             SleepTime = TimeToSleep;
 
             if (Daemon > 0 && SleepTime > (unsigned int) 60*Daemon) {
                 SleepTime = 60*Daemon;
             }
 
-            if (IsServerMode()) {
-                /* Wake up on the next exact minute */
-                gettimeofday(&tv, NULL);
-                sleep_tv.tv_sec = 60 - (tv.tv_sec % 60);
+            /* Wake up on an exact minute */
+            gettimeofday(&tv, NULL);
+            if (IsServerMode() || SleepTime >= 60) {
+                if (IsServerMode()) {
+                    sleep_tv.tv_sec = 60 - (tv.tv_sec % 60);
+                } else {
+                    sleep_tv.tv_sec = SleepTime - (tv.tv_sec % 60);
+                }
                 if (tv.tv_usec != 0 && sleep_tv.tv_sec != 0) {
                     sleep_tv.tv_sec--;
                     sleep_tv.tv_usec = 1000000 - tv.tv_usec;
-                } else {
-                    sleep_tv.tv_usec = 0;
                 }
-                ServerWait(&sleep_tv);
+            } else {
+                sleep_tv.tv_sec = SleepTime;
+                sleep_tv.tv_usec = 0;
+            }
+
+            DaemonWait(&sleep_tv);
+            if (IsServerMode()) {
                 /* A DEL command might have deleted our queued reminder! */
                 q = FindNextReminder();
-            } else {
-                sleep(SleepTime);
             }
 
             if (GotSigInt()) {
@@ -870,12 +878,12 @@ json_queue(QueuedRem const *q)
 
 /***************************************************************/
 /*                                                             */
-/*  ServerWait                                                 */
+/*  DaemonWait                                                 */
 /*                                                             */
-/*  Sleep or read command from stdin in server mode            */
+/*  Sleep (or read command from stdin in server mode)          */
 /*                                                             */
 /***************************************************************/
-static void ServerWait(struct timeval *sleep_tv)
+static void DaemonWait(struct timeval *sleep_tv)
 {
     fd_set readSet;
     int retval;
@@ -889,7 +897,9 @@ static void ServerWait(struct timeval *sleep_tv)
     DBufInit(&tx);
 
     FD_ZERO(&readSet);
-    FD_SET(0, &readSet);
+    if (IsServerMode()) {
+        FD_SET(0, &readSet);
+    }
 
 #ifdef USE_INOTIFY
     if (watch_fd >= 0) {
@@ -902,12 +912,14 @@ static void ServerWait(struct timeval *sleep_tv)
 
     /* If date has rolled around, restart */
     if (RealToday != SystemDate(&y, &m, &d)) {
-        if (DaemonJSON) {
-            printf("{\"response\":\"newdate\"}\n{\"response\":\"reread\",\"command\":\"newdate\"}\n");
-        } else {
-            printf("NOTE newdate\nNOTE reread\n");
+        if (IsServerMode()) {
+            if (DaemonJSON) {
+                printf("{\"response\":\"newdate\"}\n{\"response\":\"reread\",\"command\":\"newdate\"}\n");
+            } else {
+                printf("NOTE newdate\nNOTE reread\n");
+            }
+            fflush(stdout);
         }
-        fflush(stdout);
         reread();
     }
 
@@ -924,19 +936,26 @@ static void ServerWait(struct timeval *sleep_tv)
     if (watch_fd >= 0) {
         if (FD_ISSET(watch_fd, &readSet)) {
             consume_inotify_events(watch_fd);
-            if (DaemonJSON) {
-                printf("{\"response\":\"reread\",\"command\":\"inotify\"}\n");
-            } else {
-                /* In deprecated server mode, we need to spit out
-                   a NOTE newdate to force the front-end to redraw
-                   the calendar */
-                printf("NOTE newdate\nNOTE reread\n");
+            watch_fd = -1;
+            if (IsServerMode()) {
+                if (DaemonJSON) {
+                    printf("{\"response\":\"reread\",\"command\":\"inotify\"}\n");
+                } else {
+                    /* In deprecated server mode, we need to spit out
+                       a NOTE newdate to force the front-end to redraw
+                       the calendar */
+                    printf("NOTE newdate\nNOTE reread\n");
+                }
+                fflush(stdout);
             }
-            fflush(stdout);
             reread();
         }
     }
 #endif
+    /* If we are not in server mode, there's nothing more to do */
+    if (!IsServerMode()) {
+        return;
+    }
     /* If stdin not readable, return */
     if (!FD_ISSET(0, &readSet)) return;
 
@@ -1103,6 +1122,10 @@ static void consume_inotify_events(int fd)
 {
     char buf[sizeof(struct inotify_event) + NAME_MAX + 1];
     int n;
+
+    if (fd < 0) {
+        return;
+    }
 
     struct timespec sleeptime;
 
