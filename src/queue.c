@@ -1146,10 +1146,10 @@ static void consume_inotify_events(int fd)
                 return;
             }
             slept = 1;
-            /* HACK: sleep for 0.2 seconds to let multiple events queue up so we
+            /* HACK: sleep for 0.1 seconds to let multiple events queue up so we
                only do a single reread */
             sleeptime.tv_sec = 0;
-            sleeptime.tv_nsec = 200000000;
+            sleeptime.tv_nsec = 100000000;
             nanosleep(&sleeptime, NULL);
         }
     }
