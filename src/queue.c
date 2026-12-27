@@ -35,7 +35,6 @@
 #include <sys/inotify.h>
 
 int watch_fd = -1;
-static void consume_inotify_events(int fd);
 static int setup_inotify_watch(void);
 #endif
 
@@ -719,7 +718,6 @@ static void CheckInitialFile(void)
             n = read(watch_fd, buf, sizeof(buf));
             if (n < 0 && errno == EINTR) continue;
             if (n > 0) {
-                consume_inotify_events(watch_fd);
                 close(watch_fd);
                 watch_fd = -1;
                 reread();
@@ -936,7 +934,6 @@ static void DaemonWait(struct timeval *sleep_tv)
 #ifdef USE_INOTIFY
     if (watch_fd >= 0) {
         if (FD_ISSET(watch_fd, &readSet)) {
-            consume_inotify_events(watch_fd);
             close(watch_fd);
             watch_fd = -1;
             if (IsServerMode()) {
@@ -1120,41 +1117,6 @@ static void reread(void)
 }
 
 #ifdef USE_INOTIFY
-static void consume_inotify_events(int fd)
-{
-    char buf[sizeof(struct inotify_event) + NAME_MAX + 1];
-    int n;
-
-    if (fd < 0) {
-        return;
-    }
-
-    struct timespec sleeptime;
-
-    int slept = 0;
-    /* Consume all the inotify events */
-    while(1) {
-        n = read(fd, buf, sizeof(buf));
-        if (n > 0) {
-            /* Something new since we slept */
-            slept = 0;
-        }
-        if (n < 0) {
-            if (errno == EINTR) continue;
-            if (slept) {
-                /* Nothing new since we slept */
-                return;
-            }
-            slept = 1;
-            /* HACK: sleep for 0.1 seconds to let multiple events queue up so we
-               only do a single reread */
-            sleeptime.tv_sec = 0;
-            sleeptime.tv_nsec = 100000000;
-            nanosleep(&sleeptime, NULL);
-        }
-    }
-}
-
 static int setup_inotify_watch(void)
 {
     int fd;
