@@ -29,9 +29,7 @@
 #include "err.h"
 #include "protos.h"
 
-#undef USE_INOTIFY
-#if defined(HAVE_SYS_INOTIFY_H) && defined(HAVE_INOTIFY_INIT1)
-#define USE_INOTIFY 1
+#if USE_INOTIFY == 1
 #include <sys/inotify.h>
 
 int watch_fd = -1;

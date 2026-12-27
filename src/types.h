@@ -371,3 +371,10 @@ typedef struct {
     char const *name;
     Value v;
 } PushedSysvar;
+
+/* Should we use inotify? */
+#if defined(HAVE_SYS_INOTIFY_H) && defined(HAVE_INOTIFY_INIT1)
+#define USE_INOTIFY 1
+#else
+#define USE_INOTIFY 0
+#endif

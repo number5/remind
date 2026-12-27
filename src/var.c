@@ -28,13 +28,6 @@
 #include "err.h"
 #include "version.h"
 
-#undef USE_INOTIFY
-#if defined(HAVE_SYS_INOTIFY_H) && defined(HAVE_INOTIFY_INIT1)
-#define USE_INOTIFY 1
-#else
-#define USE_INOTIFY 0
-#endif
-
 #define UPPER(c) (Islower(c) ? Toupper(c) : c)
 
 #define VARIABLE GetErr(E_VAR)
