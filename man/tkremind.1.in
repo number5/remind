@@ -527,7 +527,16 @@ your hand-edited files in a separate \fB*.rem\fR file than \fBTkRemind\fR's
 \fBRemind\fR has a special mode for interacting with programs like
 \fBTkRemind\fR.  This mode is called \fIserver mode\fR and is
 selected by supplying the \fB\-zj\fR option to \fBRemind\fR.
-
+.PP
+In server mode, \fBRemind\fR keeps track of the current
+\fIgeneration\fR.  The generation starts out at zero, and every time
+the server rereads the reminder file(s), the generation is incremented
+modulo one billion.  (The generation therefore starts at 0 and
+increments up to 999,999,999 before rolling back to 0 again.)  The
+increment happens no matter why the files are reread; the reread could
+happen in response to a REREAD command, an inotify change
+notification, or the current date rolling over.
+.PP
 In server mode, \fBRemind\fR operates similar to daemon mode, except
 it reads commands (one per line) from standard input and writes status
 lines to standard output.  Each status line is a JSON object.
@@ -542,14 +551,15 @@ a JSON status line.
 
 .TP
 STATUS
-Return the number of queued reminders.  The JSON object looks
-something like this:
+Return the number of queued reminders, as well as the current
+generation.  The JSON object looks something like this:
 .nf
 
-{"response":"queued","nqueued":n,"command":"STATUS"}
+{"response":"queued","nqueued":n,"generation":g,"command":"STATUS"}
 
 .fi
-where \fIn\fR is the number of reminders queued.
+where \fIn\fR is the number of reminders queued. and \fIg\fR is
+the generation.
 
 .TP
 QUEUE or JSONQUEUE
