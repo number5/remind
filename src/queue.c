@@ -279,6 +279,7 @@ print_num_queued(void)
             printf("{");
             PrintJSONKeyPairString("response", "queued");
             PrintJSONKeyPairInt("nqueued", nqueued);
+            PrintJSONKeyPairInt("generation", get_generation());
             printf("\"command\":\"STATUS\"}\n");
         } else {
             printf("NOTE queued %d\n", nqueued);
@@ -1170,6 +1171,10 @@ static int setup_inotify_watch(void)
         return -1;
     }
 
+    /* For testing purposes only! */
+    if (getenv("TEST_REMIND_DISABLE_INOTIFY")) {
+        return -1;
+    }
     fd = inotify_init1(IN_NONBLOCK | IN_CLOEXEC);
     if (fd < 0) {
         return fd;

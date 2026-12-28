@@ -64,6 +64,10 @@ set Translations [dict create]
 global env
 set HOME $env(HOME)
 
+# Reread generation
+set Generation 0
+set NewGeneration 0
+
 # Check if we have "tk sysnotify"
 set HAVE_SYSNOTIFY 0
 set NOTIFY_SEND_PATH ""
@@ -2853,7 +2857,7 @@ proc ModifyDay { i } {
 }
 
 proc ModifyDayHelper {i} {
-    global ModifyDialogResult AppendFile HighestTagSoFar
+    global ModifyDialogResult AppendFile HighestTagSoFar NewGeneration
     set w .mod
     catch {destroy $w}
     toplevel $w
@@ -2904,6 +2908,7 @@ proc ModifyDayHelper {i} {
 
 	    WriteReminder $f TKTAG$HighestTagSoFar $rem $edited
 	    close $f
+            incr NewGeneration
 
             ScheduleUpdateForChanges
 	    return 0
@@ -3743,7 +3748,7 @@ proc t { str } {
 #---------------------------------------------------------------------------
 proc DaemonReadable { file } {
     global TodayYear TodayMonth TodayDay
-    global Ignore
+    global Ignore Generation NewGeneration
     set line ""
     catch { set num [gets $file line] }
     if {$num < 0} {
@@ -3769,6 +3774,8 @@ proc DaemonReadable { file } {
 	    } else {
 		.c.b.nqueued configure -text "$n reminders queued"
 	    }
+            set Generation [dict get $obj generation]
+            set NewGeneration $Generation
         }
         "reminder" {
             set time [dict get $obj ttime]
@@ -4733,10 +4740,15 @@ proc EditTaggedReminderHelper { w i } {
 #  Nothing
 #***********************************************************************
 proc UpdateForChanges {} {
-    global TimerUpdateForChanges
+    global TimerUpdateForChanges Generation NewGeneration
     catch { after cancel $TimerUpdateForChanges }
     FillCalWindow
-    RestartBackgroundRemindDaemon
+    # If the two generations are the same, background
+    # daemon has already restarted itself, probably due
+    # to inotify
+    if {$NewGeneration > $Generation} {
+        RestartBackgroundRemindDaemon
+    }
 }
 
 # Schedule an update for 250ms in the future.
@@ -4775,7 +4787,7 @@ proc UniqueFileName { stem } {
 #  Deletes tagged reminder from reminder file
 #***********************************************************************
 proc DeleteTaggedReminder { tag } {
-    global AppendFile
+    global AppendFile NewGeneration
     global HighestTagSoFar Ignore
 
     set tmpfile [UniqueFileName $AppendFile]
@@ -4830,6 +4842,7 @@ proc DeleteTaggedReminder { tag } {
     close $out
     set HighestTagSoFar $h
     file rename -force -- $tmpfile $AppendFile
+    incr NewGeneration
 }
 
 #***********************************************************************
@@ -4845,6 +4858,7 @@ proc DeleteTaggedReminder { tag } {
 #***********************************************************************
 proc ReplaceTaggedReminder { tag rem edited } {
     global AppendFile
+    global NewGeneration
 
     set tmpfile [UniqueFileName $AppendFile]
     set out [open $tmpfile "w"]
@@ -4886,6 +4900,7 @@ proc ReplaceTaggedReminder { tag rem edited } {
     close $in
     close $out
     file rename -force -- $tmpfile $AppendFile
+    incr NewGeneration
 }
 
 #***********************************************************************
