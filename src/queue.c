@@ -36,6 +36,10 @@ int watch_fd = -1;
 static int setup_inotify_watch(void);
 #endif
 
+#define GENERATION_ENV "__REMIND_REREAD_GEN"
+static char generation_buffer[128];
+static int get_generation(void);
+
 /* List structure for holding queued reminders */
 typedef struct queuedrem {
     struct queuedrem *next;
@@ -243,6 +247,21 @@ static void
 SigContHandler(int d)
 {
     UNUSED(d);
+}
+
+static void
+print_generation(void)
+{
+    int gen = get_generation();
+    if (DaemonJSON) {
+        printf("{");
+        PrintJSONKeyPairString("response", "generation");
+        PrintJSONKeyPairInt("generation", gen);
+        printf("\"command\":\"GENERATION\"}\n");
+    } else {
+        printf("NOTE generation %d\n", gen);
+    }
+    fflush(stdout);
 }
 
 static void
@@ -996,6 +1015,8 @@ static void DaemonWait(struct timeval *sleep_tv)
         exit(EXIT_SUCCESS);
     } else if (!strcmp(cmdLine, "STATUS\n")) {
         print_num_queued();
+    } else if (!strcmp(cmdLine, "GENERATION\n")) {
+        print_generation();
     } else if (!strcmp(cmdLine, "QUEUE\n")) {
         if (DaemonJSON) {
             json_queue(QueueHead);
@@ -1104,6 +1125,26 @@ static void DaemonWait(struct timeval *sleep_tv)
 
 /***************************************************************/
 /*                                                             */
+/*  get_generation                                             */
+/*                                                             */
+/*  Returns the number of times reread has been called         */
+/*                                                             */
+/***************************************************************/
+static int get_generation(void)
+{
+    int gen;
+    char const *s = getenv(GENERATION_ENV);
+    if (!s) {
+        return 0;
+    }
+    if (sscanf(s, "%d", &gen) != 1) {
+        return 0;
+    }
+    return gen;
+}
+
+/***************************************************************/
+/*                                                             */
 /*  reread                                                     */
 /*                                                             */
 /*  Restarts Remind if date rolls over or REREAD cmd received  */
@@ -1111,6 +1152,11 @@ static void DaemonWait(struct timeval *sleep_tv)
 /***************************************************************/
 static void reread(void)
 {
+    /* Increment the generation */
+    int gen = get_generation();
+    snprintf(generation_buffer, sizeof(generation_buffer), "%s=%d",
+             GENERATION_ENV, gen+1);
+    putenv(generation_buffer);
     execvp(ArgV[0], (char **) ArgV);
 }
 
