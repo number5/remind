@@ -4746,7 +4746,7 @@ proc UpdateForChanges {} {
     # If the two generations are the same, background
     # daemon has already restarted itself, probably due
     # to inotify
-    if {$NewGeneration > $Generation} {
+    if {$NewGeneration != $Generation} {
         RestartBackgroundRemindDaemon
     }
 }

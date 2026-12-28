@@ -1156,7 +1156,7 @@ static void reread(void)
     /* Increment the generation */
     int gen = get_generation();
     snprintf(generation_buffer, sizeof(generation_buffer), "%s=%d",
-             GENERATION_ENV, gen+1);
+             GENERATION_ENV, (gen+1) % 1000000000);
     putenv(generation_buffer);
     execvp(ArgV[0], (char **) ArgV);
 }
