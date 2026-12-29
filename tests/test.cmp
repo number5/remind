@@ -42604,3 +42604,8 @@ a=12 b=2024-09-16
 2027-07-16: Counting back 2
 
 2027/05/10 Skip-with-repeat
+Angles: 
+Parens: Monday
+-stdin-(5): No substition function `subst_blat' defined
+Curlies: 
+Builtin: today

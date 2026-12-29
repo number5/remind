@@ -36,6 +36,47 @@ static int ShouldQueueReminder(Trigger const *t, TimeTrig const *tim, int dse);
 
 static int CalledEnterTimezone = 0;
 
+void
+InitTrigger(Trigger *trig)
+{
+    trig->y = NO_YR;
+    trig->m = NO_MON;
+    trig->d = NO_DAY;
+    trig->wd = NO_WD;
+    trig->back = NO_BACK;
+    trig->delta = -DefaultDelta;
+    trig->until = NO_UNTIL;
+    trig->rep  = NO_REP;
+    trig->localomit = NO_WD;
+    trig->skip = NO_SKIP;
+    trig->once = NO_ONCE;
+    trig->addomit = 0;
+    trig->noqueue = 0;
+    trig->typ = NO_TYPE;
+    trig->scanfrom = NO_SCANFROM;
+    trig->from = NO_DATE;
+    trig->priority = DefaultPrio;
+    trig->sched[0] = 0;
+    trig->warn[0] = 0;
+    trig->omitfunc[0] = 0;
+    trig->duration_days = 0;
+    trig->eventstart = NO_DATETIME;
+    trig->eventstart_orig = NO_DATETIME;
+    trig->eventduration = NO_TIME;
+    trig->maybe_uncomputable = 0;
+    DBufInit(&(trig->tags));
+    trig->passthru[0] = 0;
+    trig->need_wkday = 0;
+    trig->is_todo = 0;
+    trig->max_overdue = -1;
+    trig->complete_through = NO_DATE;
+    trig->adj_for_last = 0;
+    trig->infos = NULL;
+    trig->tz = NULL;
+    trig->nonconst_expr = 0;
+    trig->expr_happened = 0;
+}
+
 int AdjustTriggerForTimeZone(Trigger *trig, int dse, TimeTrig *tim, int debug_ok)
 {
     int y, m, d, hour, minute;
@@ -781,48 +822,12 @@ int ParseRem(ParsePtr s, Trigger *trig, TimeTrig *tim)
     int seen_delta = 0;
 
     DBufInit(&buf);
-
-    trig->y = NO_YR;
-    trig->m = NO_MON;
-    trig->d = NO_DAY;
-    trig->wd = NO_WD;
-    trig->back = NO_BACK;
-    trig->delta = -DefaultDelta;
-    trig->until = NO_UNTIL;
-    trig->rep  = NO_REP;
-    trig->localomit = NO_WD;
-    trig->skip = NO_SKIP;
-    trig->once = NO_ONCE;
-    trig->addomit = 0;
-    trig->noqueue = 0;
-    trig->typ = NO_TYPE;
-    trig->scanfrom = NO_SCANFROM;
-    trig->from = NO_DATE;
-    trig->priority = DefaultPrio;
-    trig->sched[0] = 0;
-    trig->warn[0] = 0;
-    trig->omitfunc[0] = 0;
-    trig->duration_days = 0;
-    trig->eventstart = NO_DATETIME;
-    trig->eventstart_orig = NO_DATETIME;
-    trig->eventduration = NO_TIME;
-    trig->maybe_uncomputable = 0;
-    DBufInit(&(trig->tags));
-    trig->passthru[0] = 0;
+    InitTrigger(trig);
     tim->ttime = NO_TIME;
     tim->ttime_orig = NO_TIME;
     tim->delta = DefaultTDelta;
     tim->rep   = NO_REP;
     tim->duration = NO_TIME;
-    trig->need_wkday = 0;
-    trig->is_todo = 0;
-    trig->max_overdue = -1;
-    trig->complete_through = NO_DATE;
-    trig->adj_for_last = 0;
-    trig->infos = NULL;
-    trig->tz = NULL;
-    trig->nonconst_expr = 0;
-    trig->expr_happened = 0;
 
     int parsing = 1;
     while(parsing) {

@@ -1721,6 +1721,7 @@ int DoErrMsg(ParsePtr p)
     if (PurgeMode) return OK;
 
     DBufInit(&buf);
+    InitTrigger(&t);
     t.typ = MSG_TYPE;
     tt.ttime = SystemTime(0) / 60;
     if ( (r=DoSubst(p, &buf, &t, &tt, DSEToday, NORMAL_MODE)) ) {
