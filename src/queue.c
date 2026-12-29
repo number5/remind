@@ -401,7 +401,7 @@ void HandleQueuedReminders(void)
         (void) sigaction(SIGHUP, &sa, NULL);
     }
 
-#ifdef USE_INOTIFY
+#if USE_INOTIFY == 1
     watch_fd = setup_inotify_watch();
 #endif
     /* Sit in a loop, issuing reminders when necessary */
@@ -724,12 +724,12 @@ static void CheckInitialFile(void)
     /* If date has rolled around, or file has changed, spawn a new version. */
     time_t tim = FileModTime;
     int y, m, d;
-#ifdef USE_INOTIFY
+#if USE_INOTIFY == 1
     char buf[sizeof(struct inotify_event) + NAME_MAX + 1];
     int n;
 #endif
 
-#ifdef USE_INOTIFY
+#if USE_INOTIFY == 1
     /* If there are any inotify events, reread */
     if (watch_fd >= 0) {
         while(1) {
@@ -918,7 +918,7 @@ static void DaemonWait(struct timeval *sleep_tv)
         FD_SET(0, &readSet);
     }
 
-#ifdef USE_INOTIFY
+#if USE_INOTIFY == 1
     if (watch_fd >= 0) {
         FD_SET(watch_fd, &readSet);
         if (watch_fd > max-1)
@@ -949,7 +949,7 @@ static void DaemonWait(struct timeval *sleep_tv)
     if (retval <= 0) return;
 
     /* If inotify watch descriptor is readable, handle it */
-#ifdef USE_INOTIFY
+#if USE_INOTIFY == 1
     if (watch_fd >= 0) {
         if (FD_ISSET(watch_fd, &readSet)) {
             close(watch_fd);
@@ -1161,7 +1161,7 @@ static void reread(void)
     execvp(ArgV[0], (char **) ArgV);
 }
 
-#ifdef USE_INOTIFY
+#if USE_INOTIFY == 1
 static int setup_inotify_watch(void)
 {
     int fd;
