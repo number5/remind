@@ -1250,6 +1250,17 @@ ERRMSG Curlies: %{blat}
 ERRMSG Builtin: %a
 EOF
 
+# *rep bug
+$REMIND - 2026-12-14 '*4' <<'EOF' >> $OUT 2>&1
+SET $AddBlankLines 0
+REM Dec 14 2026 AT 19:00 TZ Europe/Berlin MSG Meeting on %d
+REM Dec 15 2026 MSG Meeting on %d
+REM Dec 16 2026 MSG Meeting on %d
+REM Dec 17 2026 MSG Meeting on %d
+REM Dec 18 2026 MSG Meeting on %d
+REM Dec 19 2026 MSG Meeting on %d
+EOF
+
 cmp -s $OUT $CMP
 if [ "$?" = "0" ]; then
    echo "remind:   Acceptance tests ${GRN}PASSED${NRM}"

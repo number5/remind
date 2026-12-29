@@ -277,6 +277,8 @@ int main(int argc, char *argv[])
         }
         if (Iterations) {
             DSEToday++;
+            LocalDSEToday = DSEToday;
+            FromDSE(DSEToday, &CurYear, &CurMon, &CurDay);
         }
     }
     return 0;
