@@ -1,5 +1,42 @@
 CHANGES TO REMIND
 
+* VERSION 06.03.10 - 2026-12-29
+
+- NEW FEATURE: rem2html: You can prefix a class name with "+" in a
+  SPECIAL HTMLCLASS reminder to have class names accumulate.  See the
+  rem2html(1) man page for details.
+
+- IMPROVEMENT: remind: If Remind is compiled against inotify, use
+  inotify to monitor the reminder script/directory in daemon mode.
+  Previously, inotify was only used in server mode (-zj or -z0).
+
+- NEW VARIABLE: remind: The $Inotify system variable is set to 1 if
+  Remind was compiled with inotify support, or 0 if not.
+
+- IMPROVEMENT: remind: In server mode, keep track of how many times
+  the server has restarted (eg, due to date rollover or an inotify
+  event.)  This lets front-ends decide whether or not to issue an
+  explicit REREAD server command.
+
+- BUG FIX: remind: The ERRMSG command could segfault if used with a
+  %<foo> substitution sequence; this has been fixed.  Bug was found by
+  Maksim AbuAjamieh.
+
+- BUG FIX: tkremind: In the "Show Errors" window, use a more-specific
+  regex to extract filename and line number information.
+
+- BUG FIX: remind: When using the command-line '*N' repeat option,
+  Remind could fail to increment the date on each iteration if a
+  TZ reminder is present.
+
+- BUG FIX: rem2pdf: rem2pdf was aborting on some Perl installations
+  with: Bareword "Cairo::TAG_LINK" not allowed while "strict subs".
+  This has been fixed.
+
+- BUG FIX: remind: Many subtle errors in the Remind algorithm that
+  could result in reminders not triggering when they should have
+  triggered have been fixed.  Bugs found by Maxim AbuAjamieh.
+
 * VERSION 06.03.09 - 2026-11-25
 
 - NEW FEATURE: TkRemind: Add a new "Save Options and Resize" button in
