@@ -999,15 +999,15 @@ $REMIND ../tests/test-pushpop1.rem 2026-01-01 >> $OUT 2>&1
 $REMIND -dp ../tests/test-pushpop1.rem 2026-01-01 >> $OUT 2>&1
 
 # Test the '@trigger" command-line parameter
-echo "REM MSG %y-%t-%r" | $REMIND --test - '@13 SATISFY [$Tw == 5]' >> $OUT 2>&1
-echo "REM MSG %y-%t-%r" | $REMIND --test - '@January' >> $OUT 2>&1
-echo "REM MSG %y-%t-%r" | $REMIND --test - '@Dec SATISFY [$Tw == 6]' >> $OUT 2>&1
-echo "REM MSG %y-%t-%r" | $REMIND --test - '@Dec 1990' >> $OUT 2>&1
+(echo 'BANNER %'; echo "REM MSG %y-%t-%r") | $REMIND --test - '@13 SATISFY [$Tw == 5]' >> $OUT 2>&1
+(echo 'BANNER %'; echo "REM MSG %y-%t-%r") | $REMIND --test - '@January' >> $OUT 2>&1
+(echo 'BANNER %'; echo "REM MSG %y-%t-%r") | $REMIND --test - '@Dec SATISFY [$Tw == 6]' >> $OUT 2>&1
+(echo 'BANNER %'; echo "REM MSG %y-%t-%r") | $REMIND --test - '@Dec 1990' >> $OUT 2>&1
 
-echo "REM MSG %y-%t-%r" | $REMIND - 2026-08-01 '@13 SATISFY [$Tw == 5]' >> $OUT 2>&1
-echo "REM MSG %y-%t-%r" | $REMIND - 2026-08-01 '@January' >> $OUT 2>&1
-echo "REM MSG %y-%t-%r" | $REMIND - 2026-08-01 '@Dec SATISFY [$Tw == 6]' >> $OUT 2>&1
-echo "REM MSG %y-%t-%r" | $REMIND - 2026-08-01 '@Dec 1990' >> $OUT 2>&1
+(echo 'BANNER %'; echo "REM MSG %y-%t-%r") | $REMIND - 2026-08-01 '@13 SATISFY [$Tw == 5]' >> $OUT 2>&1
+(echo 'BANNER %'; echo "REM MSG %y-%t-%r") | $REMIND - 2026-08-01 '@January' >> $OUT 2>&1
+(echo 'BANNER %'; echo "REM MSG %y-%t-%r") | $REMIND - 2026-08-01 '@Dec SATISFY [$Tw == 6]' >> $OUT 2>&1
+(echo 'BANNER %'; echo "REM MSG %y-%t-%r") | $REMIND - 2026-08-01 '@Dec 1990' >> $OUT 2>&1
 
 # Test the %1 substitution sequence for reminders days in advance
 $REMIND -q - 2026-05-30@14:00 <<'EOF' >> $OUT 2>&1
