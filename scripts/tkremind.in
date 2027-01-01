@@ -8,7 +8,7 @@
 #   A cheesy graphical front/back end for Remind using Tcl/Tk
 #
 #   This file is part of REMIND.
-#   Copyright (C) 1992-2026 Dianne Skoll
+#   Copyright (C) 1992-2027 Dianne Skoll
 #
 #--------------------------------------------------------------
 
@@ -4005,7 +4005,7 @@ proc main {} {
     catch { SetFonts }
     Initialize
     catch {
-	puts "\nTkRemind Copyright (C) 1996-2026 Dianne Skoll"
+	puts "\nTkRemind Copyright (C) 1996-2027 Dianne Skoll"
     }
 
     # If no $ConfigFile file, create an empty one
